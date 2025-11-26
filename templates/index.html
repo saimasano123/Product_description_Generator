@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Description Generator</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.5}
+      label{display:block;margin-top:12px}
+      input, select { width:100%; padding:10px; margin-top:6px; border:1px solid #ccc; border-radius:6px }
+      button{ margin-top:16px; padding:10px 16px; border:none; border-radius:6px; background:#2b6cb0; color:#fff; cursor:pointer }
+      button:hover{ background:#2c5282 }
+      .error{ color:#b00020; background:#fde8e8; border:1px solid #f5c2c7; padding:10px; border-radius:6px }
+      .banner{ background:#f1f5f9; border:1px solid #e2e8f0; padding:10px; border-radius:6px; margin-bottom:16px }
+      .mode-row{ display:flex; gap:12px; margin-top:12px }
+      .mode-row .card{ flex:1; border:1px solid #e2e8f0; padding:8px; border-radius:6px }
+    </style>
+  </head>
+  <body>
+    <h1>Product Description Generator</h1>
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    <div class="banner">Generate compelling product descriptions. Choose Template for reliable output, or Ollama for AI-generated text if running locally.</div>
+    <form method="post">
+      <label>Product name
+        <input type="text" name="product_name" value="{{ product_name or '' }}" required>
+      </label>
+
+      <label>Keywords (comma-separated)
+        <input type="text" name="keywords" value="{{ keywords or '' }}">
+      </label>
+
+      <label>Tone
+        <select name="tone">
+          <option {% if tone=='Neutral' %}selected{% endif %}>Neutral</option>
+          <option {% if tone=='Friendly' %}selected{% endif %}>Friendly</option>
+          <option {% if tone=='Luxury' %}selected{% endif %}>Luxury</option>
+          <option {% if tone=='Energetic' %}selected{% endif %}>Energetic</option>
+        </select>
+      </label>
+
+      <div class="mode-row">
+        <div class="card">
+          <label>
+            <input type="radio" name="mode" value="template" {% if mode!='ollama' %}checked{% endif %}> Template (recommended)
+          </label>
+          <small>Deterministic, tone-aware text. No AI server required.</small>
+        </div>
+        <div class="card">
+          <label>
+            <input type="radio" name="mode" value="ollama" {% if mode=='ollama' %}checked{% endif %}> Ollama (local LLM)
+          </label>
+          <small>Requires Ollama running at http://localhost:11434.</small>
+        </div>
+      </div>
+
+      <button type="submit">Generate</button>
+    </form>
+
+    <hr>
+    <p>Tip: Template mode is the default and reliable. Switch to Ollama only if you have a local LLM running.</p>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generated Description</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;line-height:1.6}
+      pre{background:#f6f6f6;padding:16px;border-radius:6px;white-space:pre-wrap}
+      .meta { color:#475569; margin-bottom:12px }
+      a { color:#2b6cb0 }
+    </style>
+  </head>
+  <body>
+    <h1>Generated Description</h1>
+    <h3>{{ product_name }}</h3>
+    <p class="meta"><strong>Tone:</strong> {{ tone }} | <strong>Mode:</strong> {{ mode|capitalize }}</p>
+    {% if keywords %}
+      <p><strong>Keywords:</strong> {{ keywords }}</p>
+    {% endif %}
+
+    <pre>{{ description }}</pre>
+
+    <p><a href="{{ url_for('index') }}">Generate another</a></p>
+  </body>
+</html>
